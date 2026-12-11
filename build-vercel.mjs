@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkProjectsDeployment } from './check-projects-deployment.mjs';
+
+await checkProjectsDeployment();
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const app = path.join(root, 'elsa-portfolio');
