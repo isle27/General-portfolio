@@ -105,3 +105,18 @@ header{z-index:10;isolation:isolate}
 @media(min-width:701px) and (max-width:1050px){header{padding-right:14px}}
 @media(max-width:700px){.landscape:after{top:1360px;width:175px;height:120px}}
 @media(prefers-reduced-motion:reduce){.wave,.portrait:before,.portrait:after,.landscape:before,.landscape:after{animation:none!important;will-change:auto}}
+
+/* Center the arrow by its shape. Size it relative to the badge at every breakpoint. */
+.focus-options .circle {
+  flex-shrink: 0;
+}
+.focus-options .circle::before {
+  content: '';
+  width: 52%;
+  aspect-ratio: 5 / 3;
+  background: currentColor;
+  clip-path: polygon(
+    0 42%, 79% 42%, 58% 12%, 66% 0, 100% 50%,
+    66% 100%, 58% 88%, 79% 58%, 0 58%
+  );
+}
